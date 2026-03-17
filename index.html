@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Default Light Mode */
+        body {
+            transition: background-color 0.5s, color 0.5s;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: black;
+        }
+
+        /* Dark Mode Class */
+        .dark-mode {
+            background-color: #121212 !important;
+            color: white !important;
+        }
+
+        .fan-img {
+            width: 200px;
+            margin-top: 20px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="text-center">
+    <h1 class="mb-4">Home Control Center</h1>
+    
+    <div class="d-grid gap-2 d-md-block">
+        <button id="togglePower" class="btn btn-warning btn-lg">Toggle Power 💡</button>
+        <button id="hideControls" class="btn btn-outline-secondary btn-lg">Hide Fan 💨</button>
+    </div>
+
+    <div id="fanContainer">
+        <img src="https://img.freepik.com/premium-vector/fan-vector-icon-logo-illustration_683738-3543.jpg" alt="Fan" class="fan-img">
+        <p class="mt-2">Living Room Fan</p>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Toggle Power (Lights On/Off)
+    $('#togglePower').on('click', function() {
+        // jQuery ki power: Sirf aik line mein class switch!
+        $('body').toggleClass('dark-mode');
+        
+        // Bonus: Button ka text bhi change kar dete hain
+        if ($('body').hasClass('dark-mode')) {
+            $(this).text("Turn Lights ON ☀️");
+        } else {
+            $(this).text("Turn Lights OFF 🌙");
+        }
+    });
+
+    // 2. Hide Controls (Fade Animation)
+    $('#hideControls').on('click', function() {
+        // jQuery Effect: Smoothly fade out the fan
+        // 1000 means 1 second animation
+        $('#fanContainer').fadeToggle(1000);
+        
+        // Button text update
+        $(this).text($(this).text() == "Show Fan 💨" ? "Hide Fan 💨" : "Show Fan 💨");
+    });
+
+});
+</script>
+
+</body>
+</html>
